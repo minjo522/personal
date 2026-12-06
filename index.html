@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人作品集 | 网络与新媒体</title>
+    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #ffffff;
+            color: #222222;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* 顶部导航 */
+        nav {
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+            z-index: 100;
+        }
+        .nav-logo {
+            font-weight: 600;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #333333;
+            font-size: 15px;
+            font-weight: 400;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #b87333;
+        }
+        /* 视图切换 */
+        .view {
+            display: none;
+        }
+        .view.active {
+            display: block;
+        }
+        /* 首屏介绍 */
+        .hero {
+            padding: 40px 0 32px;
+        }
+        .hero-line1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .hero-line2 {
+            font-size: 16px;
+            color: #555555;
+            margin-bottom: 14px;
+            font-weight: 300;
+        }
+        .hero-line3 {
+            font-size: 14px;
+            color: #888888;
+            letter-spacing: 1px;
+        }
+        /* 作品展示区 */
+        .works-section {
+            padding: 24px 0 60px;
+        }
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .breadcrumb {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: #b87333;
+        }
+        .back-btn {
+            font-size: 14px;
+            color: #555;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+        .back-btn:hover {
+            color: #b87333;
+        }
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+        .work-card {
+            border: 1px solid #eeeeee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            background: #fff;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .work-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        .card-cover {
+            height: 180px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 14px;
+            overflow: hidden;
+        }
+        .card-cover img,
+        .article-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .video-embed {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            background: #000;
+        }
+        .player-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+        .player-video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: 8px;
+            display: block;
+        }
+        .player-meta {
+            max-width: 860px;
+            margin: 24px auto 0;
+        }
+        .player-meta .badge {
+            margin-bottom: 12px;
+        }
+        .player-meta h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .player-meta p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.8;
+        }
+        .player-back {
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .card-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .card-desc {
+            font-size: 14px;
+            color: #666666;
+            line-height: 1.7;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 12px;
+            color: #b87333;
+            background: #faf1e8;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .article-cover {
+            height: 260px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 14px;
+            overflow: hidden;
+        }
+        .link-btn {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 14px;
+            color: #b87333;
+            text-decoration: none;
+            border: 1px solid #b87333;
+            padding: 6px 16px;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .link-btn:hover {
+            background: #b87333;
+            color: #fff;
+        }
+        .project-intro {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 28px;
+            max-width: 800px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        .gallery-item {
+            aspect-ratio: 4 / 3;
+            background: #f5f5f5;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 14px;
+            transition: transform 0.25s;
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .link-area {
+            text-align: center;
+            padding: 8px 0 20px;
+        }
+        .link-area p {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 6px;
+        }
+        /* 占位页面通用样式 */
+        .placeholder-page {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 40px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            text-align: center;
+            color: #666;
+        }
+        .placeholder-page h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: #222;
+        }
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .works-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-line1 {
+                font-size: 26px;
+            }
+            .nav-links {
+                gap: 18px;
+            }
+            .nav-links a {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav>
+        <div class="nav-logo">个人作品集</div>
+        <ul class="nav-links">
+            <li><a href="#home">作品集</a></li>
+            <li><a href="#resume">简历</a></li>
+            <li><a href="#contact">求职意向和联系我</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== 视图：首页 ===== -->
+    <section class="view active" id="view-home">
+        <!-- 首屏个人介绍 -->
+        <header class="hero">
+            <h1 class="hero-line1">朱文贤 · 曲靖师范学院 · 24级网络与新媒体专业</h1>
+            <p class="hero-line3">视频拍摄剪辑 | 公众号运营 | UI交互 | 新媒体产品设计</p>
+        </header>
+
+        <!-- 作品展示区 -->
+        <section class="works-section">
+            <h2 class="section-title">作品展示</h2>
+            <div class="works-grid">
+                <!-- 1. 自拍自剪视频 -->
+                <a class="work-card" href="#videos">
+                    <div class="card-cover"><img src="img/IMG_20261204_144852.jpg" alt="自拍自剪视频"></div>
+                    <div class="card-body">
+                        <h3 class="card-title">自拍自剪视频</h3>
+                        <p class="card-desc">建筑物拍摄、校运动会卡点、校园新闻短片、城市文化纪实、红色主题宣传等多类视频，含前期拍摄、后期剪辑、字幕包装全流程。</p>
+                    </div>
+                </a>
+
+                <!-- 2. 公众号推文 -->
+                <a class="work-card" href="#articles">
+                    <div class="card-cover"><img src="img/Screenshot_2026-12-04-14-26-33-627_com.tencent.mm.jpg" alt="公众号推文"></div>
+                    <div class="card-body">
+                        <h3 class="card-title">公众号推文</h3>
+                        <p class="card-desc">产出「早八新闻」公众号作品和运营「安利bot」公众号，负责选题策划、文案撰写、排版配图与内容发布。</p>
+                    </div>
+                </a>
+
+                <!-- 3. 网页设计 -->
+                <a class="work-card" href="#webdesign">
+                    <div class="card-cover"><img src="img/屏幕截图 2026-12-04 150028.jpg" alt="网页设计"></div>
+                    <div class="card-body">
+                        <h3 class="card-title">网页设计</h3>
+                        <p class="card-desc">朱家花园文化网页UI（XD制作）、游戏介绍展示网站（AI辅助完成），包含页面结构规划、视觉布局与交互原型设计。</p>
+                    </div>
+                </a>
+
+                <!-- 4. 信息可视化交互设计 -->
+                <a class="work-card" href="#infovis">
+                    <div class="card-cover"><img src="img/屏幕截图 2026-12-04 153331.jpg" alt="信息可视化交互设计"></div>
+                    <div class="card-body">
+                        <h3 class="card-title">信息可视化交互设计</h3>
+                        <p class="card-desc">朱家花园系列信息可视化作品，整合文化资料梳理、数据图形化呈现与交互动效设计。</p>
+                    </div>
+                </a>
+
+                <!-- 5. 产品设计 -->
+                <a class="work-card" href="#productdesign">
+                    <div class="card-cover"><img src="img/IMG_20261204_153524.jpg" alt="产品设计"></div>
+                    <div class="card-body">
+                        <h3 class="card-title">产品设计</h3>
+                        <p class="card-desc">爨文化与瓦猫主题文创IP设计（校级立项项目），包含IP形象设计、衍生文创方案与品牌视觉延展，突出地域文化创意表达。</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </section>
+
+    <!-- ===== 视图：自拍自剪视频 ===== -->
+    <section class="view" id="view-videos">
+        <section class="works-section">
+            <div class="breadcrumb">
+                <a class="back-btn" href="#home">← 返回作品集首页</a>
+                <span><a href="#home">作品集</a> / 自拍自剪视频</span>
+            </div>
+            <h2 class="section-title">自拍自剪视频</h2>
+            <div class="works-grid">
+                <!-- 视频1 -->
+                <a class="work-card" href="#player1">
+                    <div class="card-cover"><img src="img/屏幕截图 2026-12-04 141944.jpg" alt="朱家花园的古建智慧"></div>
+                    <div class="card-body">
+                        <span class="badge">2026计算机设计大赛 云南省三等奖</span>
+                        <h3 class="card-title">朱家花园的古建智慧</h3>
+                        <p class="card-desc">围绕建水朱家花园古建形制、营造智慧与文化内涵拍摄剪辑，完成前期调研、镜头拍摄与后期包装。</p>
+                    </div>
+                </a>
+
+                <!-- 视频2 -->
+                <a class="work-card" href="#player2">
+                    <div class="card-cover"><img src="img/20240851 朱文贤 跃动曲师，燃赴赛场 -封面.jpg" alt="冬季运动会混剪"></div>
+                    <div class="card-body">
+                        <span class="badge">荣登学校官网</span>
+                        <h3 class="card-title">曲靖师范学院2026年冬季运动会混剪</h3>
+                        <p class="card-desc">采集运动会赛场素材，完成节奏剪辑、配乐卡点与氛围包装，作品被学校官网采用发布。</p>
+                    </div>
+                </a>
+
+                <!-- 视频3 -->
+                <a class="work-card" href="#player3">
+                    <div class="card-cover"><img src="img/屏幕截图 2026-12-04 141842.jpg" alt="北京红色文化介绍"></div>
+                    <div class="card-body">
+                        <span class="badge">“青春镜语，媒创万象”见习视频三等奖</span>
+                        <h3 class="card-title">北京红色文化介绍</h3>
+                        <p class="card-desc">梳理北京红色文化资源，以纪实镜头呈现革命历史点位与红色精神，获学院见习视频比赛三等奖。</p>
+                    </div>
+                </a>
+
+                <!-- 视频4 -->
+                <a class="work-card" href="#player4">
+                    <div class="card-cover"><img src="img/屏幕截图 2026-12-04 142028.jpg" alt="曲师春日图景"></div>
+                    <div class="card-body">
+                        <span class="badge">第三届“共创投稿”大赛 视频类二等奖</span>
+                        <h3 class="card-title">曲师“春日图景”</h3>
+                        <p class="card-desc">记录校园春日风光，镜头串联校园风景，获曲靖师范学院第三届共创投稿大赛视频类二等奖。</p>
+                    </div>
+                </a>
+
+                <!-- 视频5 -->
+                <a class="work-card" href="#player5">
+                    <div class="card-cover"><img src="img/屏幕截图 2026-12-04 142103.jpg" alt="大学生早八生存现状"></div>
+                    <div class="card-body">
+                        <span class="badge">融合新闻学作品</span>
+                        <h3 class="card-title">大学生早八生存现状</h3>
+                        <p class="card-desc">聚焦高校学生早八日常状态，结合采访素材与场景记录完成融合新闻报道，呈现真实校园学习生活。</p>
+                    </div>
+                </a>
+
+                <!-- 视频6 -->
+                <a class="work-card" href="#player6">
+                    <div class="card-cover"><img src="img/屏幕截图 2026-12-04 142143.jpg" alt="个旧春节纪实"></div>
+                    <div class="card-body">
+                        <span class="badge">地方春节纪实</span>
+                        <h3 class="card-title">个旧春节纪实</h3>
+                        <p class="card-desc">记录个旧本地春节民俗、街巷烟火与节日氛围，以纪实视角呈现滇南小城年俗风貌。</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </section>
+
+    <!-- ===== 视图：视频播放页（通用） ===== -->
+    <section class="view" id="view-player">
+        <section class="works-section">
+            <div class="breadcrumb">
+                <a class="back-btn" id="player-back" href="#videos">← 返回视频列表</a>
+                <span><a href="#home">作品集</a> <span id="player-crumb">/ 自拍自剪视频</span></span>
+            </div>
+            <div class="player-wrap">
+                <video class="player-video" controls preload="metadata" id="player-video">
+                    <source src="" type="video/mp4">
+                    你的浏览器不支持视频播放
+                </video>
+            </div>
+            <div class="player-meta">
+                <span class="badge" id="player-badge"></span>
+                <h3 id="player-title"></h3>
+                <p id="player-desc"></p>
+            </div>
+        </section>
+    </section>
+
+    <!-- ===== 视图：公众号推文 ===== -->
+    <section class="view" id="view-articles">
+        <section class="works-section">
+            <div class="breadcrumb">
+                <a class="back-btn" href="#home">← 返回作品集首页</a>
+                <span><a href="#home">作品集</a> / 公众号推文</span>
+            </div>
+            <h2 class="section-title">公众号推文</h2>
+            <div class="works-grid">
+                <!-- 左：大学生早八生存现状 -->
+                <div class="work-card">
+                    <div class="article-cover"><img src="img/Screenshot_2026-12-04-14-26-33-627_com.tencent.mm.jpg" alt="大学生早八生存现状"></div>
+                    <div class="card-body">
+                        <h3 class="card-title">大学生早八生存现状</h3>
+                        <p class="card-desc">「早八新闻」公众号推送，聚焦高校学生早八日常状态，结合场景记录与话题讨论完成推文策划、文案撰写与排版配图。</p>
+                        <a class="link-btn" href="https://mp.weixin.qq.com/s/ugN_L_tn6rO093FWlOidtg" target="_blank" rel="noopener">查看推文链接</a>
+                    </div>
+                </div>
+
+                <!-- 右：安利bot -->
+                <div class="work-card">
+                    <div class="article-cover"><img src="img/IMG_20261204_145817.jpg" alt="安利bot"></div>
+                    <div class="card-body">
+                        <h3 class="card-title">安利bot</h3>
+                        <p class="card-desc">从0到1运营「安利bot」公众号及明星娱乐类小红书账号，负责选题策划、文案撰写、排版配图、视频拍摄剪辑与内容全流程发布，公众号单篇阅读稳定500+。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ===== 视图：网页设计 ===== -->
+    <section class="view" id="view-webdesign">
+        <section class="works-section">
+            <div class="breadcrumb">
+                <a class="back-btn" href="#home">← 返回作品集首页</a>
+                <span><a href="#home">作品集</a> / 网页设计</span>
+            </div>
+            <h2 class="section-title">网页设计</h2>
+            <div class="works-grid">
+                <!-- 1. 朱家花园网站UI交互演示 -->
+                <a class="work-card" href="#player7">
+                    <div class="card-cover"><img src="img/屏幕截图 2026-12-04 150028.jpg" alt="朱家花园网站UI交互演示"></div>
+                    <div class="card-body">
+                        <span class="badge">XD 交互原型制作</span>
+                        <h3 class="card-title">朱家花园网站UI交互演示视频</h3>
+                        <p class="card-desc">围绕朱家花园文化主题完成网页界面设计与原型搭建，输出交互演示视频，涵盖页面布局、导航跳转、页面切换等交互流程展示。</p>
+                    </div>
+                </a>
+
+                <!-- 2. BanGDream游戏介绍网站 -->
+                <div class="work-card">
+                    <div class="article-cover"><img src="img/屏幕截图 2026-12-04 150130.jpg" alt="BanGDream介绍网站"></div>
+                    <div class="card-body">
+                        <span class="badge">游戏介绍展示网站</span>
+                        <h3 class="card-title">BanGDream！少女乐团派对 介绍网站</h3>
+                        <p class="card-desc">面向音乐游戏《BanGDream！少女乐团派对》搭建介绍展示网站，完成内容板块规划、页面排版与视觉呈现，AI辅助完成开发。</p>
+                        <a class="link-btn" href="#" target="_blank">访问网站链接</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ===== 视图：信息可视化交互设计 ===== -->
+    <section class="view" id="view-infovis">
+        <section class="works-section">
+            <div class="breadcrumb">
+                <a class="back-btn" href="#home">← 返回作品集首页</a>
+                <span><a href="#home">作品集</a> / 信息可视化交互设计</span>
+            </div>
+            <h2 class="section-title">信息可视化交互设计</h2>
+            <a class="work-card" href="#player8" style="max-width: 760px;">
+                <div class="card-cover" style="height: 320px;"><img src="img/屏幕截图 2026-12-04 151115.jpg" alt="朱家花园信息可视化动态交互演示"></div>
+                <div class="card-body">
+                    <span class="badge">课程优秀作品</span>
+                    <h3 class="card-title">朱家花园信息可视化动态图片UI交互演示</h3>
+                    <p class="card-desc">基于XD完成原型制作，将朱家花园建筑结构、文化脉络与相关信息做图形化、动态化呈现，包含可视化版式设计、动效设置与页面交互流程演示。</p>
+                </div>
+            </a>
+        </section>
+    </section>
+
+    <!-- ===== 视图：新媒体产品设计 ===== -->
+    <section class="view" id="view-productdesign">
+        <section class="works-section">
+            <div class="breadcrumb">
+                <a class="back-btn" href="#home">← 返回作品集首页</a>
+                <span><a href="#home">作品集</a> / 新媒体产品设计</span>
+            </div>
+            <h2 class="section-title">新媒体产品设计</h2>
+
+            <!-- 项目标题与概述 -->
+            <span class="badge">校级立项项目</span>
+            <h3 class="card-title" style="font-size: 20px; margin-bottom: 14px;">爨文化与瓦猫衍生 IP 形象设计文创产品</h3>
+            <p class="project-intro">基于云南地域爨文化与瓦猫民俗元素，打造年轻化动漫 IP 形象及系列文创周边，完成从文化元素提炼、IP 形象设定到文创产品落地与场景应用的完整策划与视觉设计。</p>
+
+            <!-- 作品图片区 -->
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="img/图片2.jpg" alt="IP 主形象正视图"></div>
+                <div class="gallery-item"><img src="img/图片3.jpg" alt="IP 衍生文创产品合集"></div>
+                <div class="gallery-item"><img src="img/retouch_2026120415250401.jpg" alt="文创产品场景应用"></div>
+                <div class="gallery-item"><img src="img/retouch_2026120415242600.jpg" alt="IP 设计细节 / 三视图"></div>
+            </div>
+
+            <!-- PPT 链接区 -->
+            <div class="link-area">
+                <p>完整项目策划与设计说明</p>
+                <a class="link-btn" href="ppt" target="_blank">查看项目 PPT</a>
+            </div>
+        </section>
+    </section>
+
+    <!-- ===== 视图：简历 ===== -->
+    <section class="view" id="view-resume">
+        <section class="works-section">
+            <div class="breadcrumb">
+                <a class="back-btn" href="#home">← 返回作品集首页</a>
+                <span><a href="#home">作品集</a> / 简历</span>
+            </div>
+            <h2 class="section-title">个人简历</h2>
+            <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+                <img src="img/Screenshot_2026-12-06-11-20-44-564_cn.wps.moffice.jpg" alt="个人简历" style="width: 100%; border-radius: 8px; border: 1px solid #eee;">
+            </div>
+        </section>
+    </section>
+
+    <!-- ===== 视图：求职意向和联系我 ===== -->
+    <section class="view" id="view-contact">
+        <section class="works-section">
+            <div class="breadcrumb">
+                <a class="back-btn" href="#home">← 返回作品集首页</a>
+                <span><a href="#home">作品集</a> / 求职意向和联系我</span>
+            </div>
+            <h2 class="section-title">求职意向和联系我</h2>
+            <div class="placeholder-page" style="text-align: left;">
+                <h3 style="margin-bottom: 20px;">求职意向</h3>
+                <p style="margin-bottom: 8px; color: #333;">· 视频剪辑拍摄</p>
+                <p style="margin-bottom: 28px; color: #333;">· 新媒体运营</p>
+
+                <h3 style="margin-bottom: 20px;">联系方式</h3>
+                <p style="margin-bottom: 10px;">电话：<a href="tel:18488073343" style="color: #b87333; text-decoration: none;">18488073343</a></p>
+                <p>QQ邮箱：<a href="mailto:2083945161@qq.com" style="color: #b87333; text-decoration: none;">2083945161@qq.com</a></p>
+            </div>
+        </section>
+    </section>
+
+    <script>
+        // 视频作品数据：src 为视频文件路径，后续把 mp4 放进 video 文件夹即可
+        const videos = [
+            {
+                src: "video/video1.mp4",
+                badge: "2026计算机设计大赛 云南省三等奖",
+                title: "朱家花园的古建智慧",
+                desc: "围绕建水朱家花园古建形制、营造智慧与文化内涵拍摄剪辑，完成前期调研、镜头拍摄与后期包装。",
+                back: "#videos", backText: "← 返回视频列表", crumb: " / 自拍自剪视频"
+            },
+            {
+                src: "video/video2.mp4",
+                badge: "荣登学校官网",
+                title: "曲靖师范学院2026年冬季运动会混剪",
+                desc: "采集运动会赛场素材，完成节奏剪辑、配乐卡点与氛围包装，作品被学校官网采用发布。",
+                back: "#videos", backText: "← 返回视频列表", crumb: " / 自拍自剪视频"
+            },
+            {
+                src: "video/video3.mp4",
+                badge: "“青春镜语，媒创万象”见习视频三等奖",
+                title: "北京红色文化介绍",
+                desc: "梳理北京红色文化资源，以纪实镜头呈现革命历史点位与红色精神，获学院见习视频比赛三等奖。",
+                back: "#videos", backText: "← 返回视频列表", crumb: " / 自拍自剪视频"
+            },
+            {
+                src: "video/video4.mp4",
+                badge: "第三届“共创投稿”大赛 视频类二等奖",
+                title: "曲师“春日图景”",
+                desc: "记录校园春日风光与师生日常，镜头串联校园四季场景，获曲靖师范学院第三届共创投稿大赛视频类二等奖。",
+                back: "#videos", backText: "← 返回视频列表", crumb: " / 自拍自剪视频"
+            },
+            {
+                src: "video/video5.mp4",
+                badge: "融合新闻学作品",
+                title: "大学生早八生存现状",
+                desc: "聚焦高校学生早八日常状态，结合采访素材与场景记录完成融合新闻报道，呈现真实校园学习生活。",
+                back: "#videos", backText: "← 返回视频列表", crumb: " / 自拍自剪视频"
+            },
+            {
+                src: "video/video6.mp4",
+                badge: "地方春节纪实",
+                title: "个旧春节纪实",
+                desc: "记录个旧本地春节民俗、街巷烟火与节日氛围，以纪实视角呈现滇南小城年俗风貌。",
+                back: "#videos", backText: "← 返回视频列表", crumb: " / 自拍自剪视频"
+            },
+            {
+                src: "video/ui-demo.mp4",
+                badge: "XD 交互原型制作",
+                title: "朱家花园网站UI交互演示视频",
+                desc: "围绕朱家花园文化主题完成网页界面设计与原型搭建，输出交互演示视频，涵盖页面布局、导航跳转、页面切换等交互流程展示。",
+                back: "#webdesign", backText: "← 返回网页设计", crumb: " / 网页设计"
+            },
+            {
+                src: "video/infovis-demo.mp4",
+                badge: "课程优秀作品",
+                title: "朱家花园信息可视化动态图片UI交互演示",
+                desc: "基于XD完成原型制作，将朱家花园建筑结构、文化脉络与相关信息做图形化、动态化呈现，包含可视化版式设计、动效设置与页面交互流程演示。",
+                back: "#infovis", backText: "← 返回信息可视化", crumb: " / 信息可视化交互设计"
+            }
+        ];
+
+        function renderPlayer(index) {
+            const v = videos[index - 1];
+            const videoEl = document.getElementById('player-video');
+            if (!v || !videoEl) return false;
+            videoEl.querySelector('source').src = v.src;
+            videoEl.load();
+            document.getElementById('player-badge').textContent = v.badge;
+            document.getElementById('player-title').textContent = v.title;
+            document.getElementById('player-desc').textContent = v.desc;
+            document.getElementById('player-back').href = v.back;
+            document.getElementById('player-back').textContent = v.backText;
+            document.getElementById('player-crumb').textContent = v.crumb;
+            return true;
+        }
+
+        // hash 路由切换视图
+        function renderView() {
+            const hash = location.hash.replace('#', '') || 'home';
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+
+            // 匹配视频播放页 player1 ~ player8
+            const m = hash.match(/^player(\d+)$/);
+            if (m && renderPlayer(Number(m[1]))) {
+                document.getElementById('view-player').classList.add('active');
+                window.scrollTo(0, 0);
+                return;
+            }
+
+            const target = document.getElementById('view-' + hash);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo(0, 0);
+            } else {
+                // 不存在的hash默认回首页
+                document.getElementById('view-home').classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // 页面加载和hash变化都触发
+        window.addEventListener('hashchange', renderView);
+        window.addEventListener('DOMContentLoaded', renderView);
+    </script>
+</body>
+</html>
